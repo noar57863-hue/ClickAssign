@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.10.35013.160
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ClickAssign.Api", "ClickAssign.Api.csproj", "{5C2255F9-1582-4624-A13C-6E9F1FF415E1}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DAL", "..\DAL\DAL.csproj", "{81F1AE35-3443-4987-9A09-01D2C82B32DD}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{5C2255F9-1582-4624-A13C-6E9F1FF415E1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5C2255F9-1582-4624-A13C-6E9F1FF415E1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5C2255F9-1582-4624-A13C-6E9F1FF415E1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5C2255F9-1582-4624-A13C-6E9F1FF415E1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{81F1AE35-3443-4987-9A09-01D2C82B32DD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{81F1AE35-3443-4987-9A09-01D2C82B32DD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{81F1AE35-3443-4987-9A09-01D2C82B32DD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{81F1AE35-3443-4987-9A09-01D2C82B32DD}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {6FD49BE9-5FB4-422A-8448-06D686800A9F}
+	EndGlobalSection
+EndGlobal
