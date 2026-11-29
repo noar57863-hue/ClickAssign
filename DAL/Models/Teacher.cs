@@ -6,7 +6,8 @@ using System.Threading.Tasks;
 
 namespace DAL.Models
 {
-    public class Teacher
+    //DAL
+    public class Teacher : User
     {
         public string FullName { get; set; } = string.Empty;
         public int Age { get; set; }
