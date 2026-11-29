@@ -3,19 +3,16 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-
 namespace DAL.Models
 {
     public class TeacherDay
     {
-        public string FullName { get; set; } = string.Empty;
-        public int Age { get; set; }
-        public int SeniorityYears { get; set; }
-        public string City { get; set; } = string.Empty;
-        public decimal MinHourlyRate { get; set; }
-        public bool IsLookingForWork { get; set; } = true;
-        public bool WantsSmartAgent { get; set; }
+        public int Id { get; set; }
+        public int TeacherId { get; set; }
+        public DayOfWeek DayOfWeek { get; set; }
+        public TimeOnly StartTime { get; set; }
+        public TimeOnly EndTime { get; set; }
 
-        public List<TeacherDay> TeacherDays { get; set; } = new();
+        public Teacher? Teacher { get; set; }
     }
 }
