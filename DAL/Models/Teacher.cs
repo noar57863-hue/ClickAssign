@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 
 namespace DAL.Models
 {
+    //DAL
     public class Teacher
     {
         public string FullName { get; set; } = string.Empty;
