@@ -6,7 +6,8 @@ using System.Threading.Tasks;
 
 namespace DAL.Models
 {
-    public class Teacher
+    //DAL
+    public class Teacher : User
     {
         public string FullName { get; set; } = string.Empty;
         public int Age { get; set; }
@@ -15,5 +16,6 @@ namespace DAL.Models
         public decimal MinHourlyRate { get; set; }
         public bool IsLookingForWork { get; set; } = true;
         public bool WantsSmartAgent { get; set; }
+        public List<TeacherDay> TeacherDays { get; set; } = new();
     }
 }

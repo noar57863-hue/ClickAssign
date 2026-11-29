@@ -19,4 +19,4 @@ namespace DAL.Models
         public Manager? Manager { get; set; }
         public List<SubstitutionRequest> SubstitutionRequests { get; set; } = new();
     }
-}
+
