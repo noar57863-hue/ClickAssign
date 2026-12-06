@@ -145,16 +145,13 @@ namespace DAL.Migrations
                         .HasColumnType("int");
 
                     b.Property<decimal>("OfferedHourlyRate")
-                        .HasColumnType("decimal(18,2)");
+                        .HasColumnType("decimal(10, 2)");
 
                     b.Property<string>("RequirementsDescription")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<int>("SchoolId")
-                        .HasColumnType("int");
-
-                    b.Property<int?>("SchoolId1")
                         .HasColumnType("int");
 
                     b.Property<DateOnly>("StartDate")
@@ -170,8 +167,6 @@ namespace DAL.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("SchoolId");
-
-                    b.HasIndex("SchoolId1");
 
                     b.HasIndex("SubjectId");
 
@@ -306,7 +301,7 @@ namespace DAL.Migrations
                         .HasColumnType("bit");
 
                     b.Property<decimal>("MinHourlyRate")
-                        .HasColumnType("decimal(18,2)");
+                        .HasColumnType("decimal(10, 2)");
 
                     b.Property<int>("SeniorityYears")
                         .HasColumnType("int");
@@ -357,14 +352,10 @@ namespace DAL.Migrations
             modelBuilder.Entity("DAL.Models.SubstitutionRequest", b =>
                 {
                     b.HasOne("DAL.Models.School", "School")
-                        .WithMany()
+                        .WithMany("SubstitutionRequests")
                         .HasForeignKey("SchoolId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
-
-                    b.HasOne("DAL.Models.School", null)
-                        .WithMany("SubstitutionRequests")
-                        .HasForeignKey("SchoolId1");
 
                     b.HasOne("DAL.Models.Subject", "Subject")
                         .WithMany()

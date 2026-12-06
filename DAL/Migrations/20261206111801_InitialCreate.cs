@@ -83,7 +83,7 @@ namespace DAL.Migrations
                     Age = table.Column<int>(type: "int", nullable: false),
                     SeniorityYears = table.Column<int>(type: "int", nullable: false),
                     City = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    MinHourlyRate = table.Column<decimal>(type: "decimal(18,2)", nullable: false),
+                    MinHourlyRate = table.Column<decimal>(type: "decimal(10,2)", nullable: false),
                     IsLookingForWork = table.Column<bool>(type: "bit", nullable: false),
                     WantsSmartAgent = table.Column<bool>(type: "bit", nullable: false)
                 },
@@ -208,10 +208,9 @@ namespace DAL.Migrations
                     StartDate = table.Column<DateOnly>(type: "date", nullable: false),
                     EndDate = table.Column<DateOnly>(type: "date", nullable: false),
                     MinSeniorityYears = table.Column<int>(type: "int", nullable: false),
-                    OfferedHourlyRate = table.Column<decimal>(type: "decimal(18,2)", nullable: false),
+                    OfferedHourlyRate = table.Column<decimal>(type: "decimal(10,2)", nullable: false),
                     RequirementsDescription = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    Status = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    SchoolId1 = table.Column<int>(type: "int", nullable: true)
+                    Status = table.Column<string>(type: "nvarchar(max)", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -222,11 +221,6 @@ namespace DAL.Migrations
                         principalTable: "Schools",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Restrict);
-                    table.ForeignKey(
-                        name: "FK_SubstitutionRequests_Schools_SchoolId1",
-                        column: x => x.SchoolId1,
-                        principalTable: "Schools",
-                        principalColumn: "Id");
                     table.ForeignKey(
                         name: "FK_SubstitutionRequests_Subjects_SubjectId",
                         column: x => x.SubjectId,
@@ -290,11 +284,6 @@ namespace DAL.Migrations
                 name: "IX_SubstitutionRequests_SchoolId",
                 table: "SubstitutionRequests",
                 column: "SchoolId");
-
-            migrationBuilder.CreateIndex(
-                name: "IX_SubstitutionRequests_SchoolId1",
-                table: "SubstitutionRequests",
-                column: "SchoolId1");
 
             migrationBuilder.CreateIndex(
                 name: "IX_SubstitutionRequests_SubjectId",

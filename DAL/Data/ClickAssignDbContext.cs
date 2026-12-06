@@ -1,7 +1,5 @@
 ﻿using DAL.Models;
 using Microsoft.EntityFrameworkCore;
-using System.Collections.Generic;
-using System.Reflection.Emit;
 
 namespace DAL
 {
@@ -30,6 +28,10 @@ namespace DAL
 
             modelBuilder.Entity<User>().UseTptMappingStrategy();
 
+            modelBuilder.Entity<Teacher>()
+                .Property(t => t.MinHourlyRate)
+                .HasColumnType("decimal(10, 2)");
+
             modelBuilder.Entity<TeacherDay>()
                 .HasOne(td => td.Teacher)
                 .WithMany(t => t.TeacherDays)
@@ -37,8 +39,12 @@ namespace DAL
                 .OnDelete(DeleteBehavior.Cascade);
 
             modelBuilder.Entity<SubstitutionRequest>()
+                .Property(sr => sr.OfferedHourlyRate)
+                .HasColumnType("decimal(10, 2)");
+
+            modelBuilder.Entity<SubstitutionRequest>()
                 .HasOne(sr => sr.School)
-                .WithMany()
+                .WithMany(sc => sc.SubstitutionRequests)
                 .HasForeignKey(sr => sr.SchoolId)
                 .OnDelete(DeleteBehavior.Restrict);
 
