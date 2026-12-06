@@ -1,0 +1,16 @@
+﻿using AutoMapper;
+using DAL.Models;
+using DTO;
+
+namespace BLL.Mapping
+{
+    public class TeacherProfile : Profile
+    {
+        public TeacherProfile()
+        {
+            CreateMap<TeacherDay, TeacherDayDto>();
+            CreateMap<Teacher, TeacherDto>();
+            CreateMap<TeacherPostDto, Teacher>();
+        }
+    }
+}

@@ -1,11 +1,26 @@
 using DAL;
+using BLL.Mapping;
+using BLL.Services;
+using DAL.Repositories;
 using Microsoft.EntityFrameworkCore;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddDbContext<ClickAssignDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+
 builder.Services.AddControllers();
+
+// AutoMapper
+builder.Services.AddAutoMapper(typeof(TeacherProfile).Assembly);
+
+// Repositories
+builder.Services.AddScoped<ITeacherRepository, TeacherRepository>();
+
+// Services
+builder.Services.AddScoped<ITeacherService, TeacherService>();
+
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
