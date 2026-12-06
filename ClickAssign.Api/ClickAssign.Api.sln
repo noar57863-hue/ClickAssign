@@ -3,9 +3,13 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.10.35013.160
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ClickAssign.Api", "ClickAssign.Api.csproj", "{5C2255F9-1582-4624-A13C-6E9F1FF415E1}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ClickAssign.Api", "ClickAssign.Api.csproj", "{5C2255F9-1582-4624-A13C-6E9F1FF415E1}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DAL", "..\DAL\DAL.csproj", "{81F1AE35-3443-4987-9A09-01D2C82B32DD}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "DAL", "..\DAL\DAL.csproj", "{81F1AE35-3443-4987-9A09-01D2C82B32DD}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DTO", "..\DTO\DTO.csproj", "{A6160E70-744E-4C77-B799-36FE3CD4F681}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BLL", "..\BLL\BLL.csproj", "{7657B122-5719-4158-AE3E-D0817F349232}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -21,6 +25,14 @@ Global
 		{81F1AE35-3443-4987-9A09-01D2C82B32DD}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{81F1AE35-3443-4987-9A09-01D2C82B32DD}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{81F1AE35-3443-4987-9A09-01D2C82B32DD}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A6160E70-744E-4C77-B799-36FE3CD4F681}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A6160E70-744E-4C77-B799-36FE3CD4F681}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A6160E70-744E-4C77-B799-36FE3CD4F681}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A6160E70-744E-4C77-B799-36FE3CD4F681}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7657B122-5719-4158-AE3E-D0817F349232}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7657B122-5719-4158-AE3E-D0817F349232}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7657B122-5719-4158-AE3E-D0817F349232}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7657B122-5719-4158-AE3E-D0817F349232}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
