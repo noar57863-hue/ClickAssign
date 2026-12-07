@@ -15,6 +15,12 @@ namespace ClickAssign.Api.Controllers
             _service = service;
         }
 
+        [HttpGet]
+        public async Task<ActionResult<List<TeacherDayDto>>> GetAll()
+        {
+            return Ok(await _service.GetAllAsync());
+        }
+
         [HttpGet("{id:int}")]
         public async Task<ActionResult<TeacherDayDto>> GetById(int id)
         {

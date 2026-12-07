@@ -22,6 +22,12 @@ namespace BLL.Services
             return _mapper.Map<TeacherDayDto?>(day);
         }
 
+        public async Task<List<TeacherDayDto>> GetAllAsync()
+        {
+            var days = await _repository.GetAllAsync();
+            return _mapper.Map<List<TeacherDayDto>>(days);
+        }
+
         public async Task<List<TeacherDayDto>> GetByTeacherIdAsync(int teacherId)
         {
             var days = await _repository.GetByTeacherIdAsync(teacherId);
