@@ -9,6 +9,7 @@ namespace BLL.Mapping
         public TeacherProfile()
         {
             CreateMap<TeacherDay, TeacherDayDto>();
+            CreateMap<TeacherDayPostDto, TeacherDay>();
             CreateMap<Teacher, TeacherDto>();
             CreateMap<TeacherPostDto, Teacher>()
                 .ForMember(dest => dest.PasswordHash, opt => opt.Ignore());

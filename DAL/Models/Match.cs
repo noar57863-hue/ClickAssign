@@ -5,7 +5,7 @@ namespace DAL.Models
     {
         public int Id { get; set; }
         public int SubstitutionRequestId { get; set; }
-        public int TeacherId { get; set; }
+        public int TeacherId { get; set; }  
         public int Score { get; set; }
         public bool EmailSent { get; set; }
         public DateTime? EmailSentDate { get; set; }

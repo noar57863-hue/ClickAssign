@@ -17,9 +17,11 @@ builder.Services.AddAutoMapper(typeof(TeacherProfile).Assembly);
 
 // Repositories
 builder.Services.AddScoped<ITeacherRepository, TeacherRepository>();
+builder.Services.AddScoped<ITeacherDayRepository, TeacherDayRepository>();
 
 // Services
 builder.Services.AddScoped<ITeacherService, TeacherService>();
+builder.Services.AddScoped<ITeacherDayService, TeacherDayService>();
 
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
