@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations.Schema;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.ComponentModel.DataAnnotations.Schema;
 
 namespace DAL.Models
 {
@@ -17,7 +12,9 @@ namespace DAL.Models
         public int MinSeniorityYears { get; set; }
         public decimal OfferedHourlyRate { get; set; }
         public string RequirementsDescription { get; set; } = string.Empty;
-        public string Status { get; set; } = "Open";
+        public RequestStatus Status { get; set; } = RequestStatus.Pending;
+        public DateTime CreatedAt { get; set; } = DateTime.Now;
+        public DateTime UpdatedAt { get; set; } = DateTime.Now;
 
         [ForeignKey(nameof(SchoolId))]
         public School? School { get; set; }

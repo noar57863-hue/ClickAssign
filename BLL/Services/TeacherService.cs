@@ -31,6 +31,7 @@ namespace BLL.Services
         public async Task<TeacherDto> AddAsync(TeacherPostDto teacherDto)
         {
             var teacher = _mapper.Map<Teacher>(teacherDto);
+            teacher.PasswordHash = BCrypt.Net.BCrypt.HashPassword(teacherDto.Password);
             var added = await _repository.AddAsync(teacher);
             return _mapper.Map<TeacherDto>(added);
         }

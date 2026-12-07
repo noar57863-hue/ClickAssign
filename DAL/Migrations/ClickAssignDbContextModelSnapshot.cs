@@ -58,7 +58,52 @@ namespace DAL.Migrations
 
                     b.HasIndex("SubstitutionRequestId");
 
-                    b.ToTable("LessonSchedules");
+                    b.ToTable("LessonSchedules", t =>
+                        {
+                            t.HasCheckConstraint("CK_LessonSchedules_Rating", "[SatisfactionRating] IS NULL OR ([SatisfactionRating] >= 1 AND [SatisfactionRating] <= 5)");
+
+                            t.HasCheckConstraint("CK_LessonSchedules_Times", "[EndTime] > [StartTime]");
+                        });
+                });
+
+            modelBuilder.Entity("DAL.Models.Match", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<bool>("EmailSent")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime?>("EmailSentDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("Score")
+                        .HasColumnType("int");
+
+                    b.Property<int>("SubstitutionRequestId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("TeacherId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("TeacherResponse")
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("TeacherId");
+
+                    b.HasIndex("SubstitutionRequestId", "TeacherId")
+                        .IsUnique();
+
+                    b.ToTable("Matches", t =>
+                        {
+                            t.HasCheckConstraint("CK_Matches_Score", "[Score] >= 0 AND [Score] <= 100");
+                        });
                 });
 
             modelBuilder.Entity("DAL.Models.School", b =>
@@ -138,6 +183,9 @@ namespace DAL.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
                     b.Property<DateOnly>("EndDate")
                         .HasColumnType("date");
 
@@ -159,10 +207,14 @@ namespace DAL.Migrations
 
                     b.Property<string>("Status")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
 
                     b.Property<int>("SubjectId")
                         .HasColumnType("int");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime2");
 
                     b.HasKey("Id");
 
@@ -195,9 +247,13 @@ namespace DAL.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("TeacherId");
+                    b.HasIndex("TeacherId", "DayOfWeek")
+                        .IsUnique();
 
-                    b.ToTable("TeacherDays");
+                    b.ToTable("TeacherDays", t =>
+                        {
+                            t.HasCheckConstraint("CK_TeacherDays_Times", "[EndTime] > [StartTime]");
+                        });
                 });
 
             modelBuilder.Entity("DAL.Models.TeacherSchoolType", b =>
@@ -240,27 +296,44 @@ namespace DAL.Migrations
 
                     b.Property<string>("Email")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
 
                     b.Property<bool>("IsActive")
                         .HasColumnType("bit");
 
-                    b.Property<string>("Password")
+                    b.Property<string>("PasswordHash")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
 
                     b.Property<string>("Phone")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
 
                     b.Property<DateTime>("RegistrationDate")
                         .HasColumnType("datetime2");
 
+                    b.Property<string>("ResetCode")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<DateTime?>("ResetCodeExpiry")
+                        .HasColumnType("datetime2");
+
                     b.Property<string>("Username")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("Email")
+                        .IsUnique();
+
+                    b.HasIndex("Username")
+                        .IsUnique();
 
                     b.ToTable("Users");
 
@@ -328,6 +401,25 @@ namespace DAL.Migrations
                     b.Navigation("ActualTeacher");
 
                     b.Navigation("SubstitutionRequest");
+                });
+
+            modelBuilder.Entity("DAL.Models.Match", b =>
+                {
+                    b.HasOne("DAL.Models.SubstitutionRequest", "SubstitutionRequest")
+                        .WithMany()
+                        .HasForeignKey("SubstitutionRequestId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("DAL.Models.Teacher", "Teacher")
+                        .WithMany()
+                        .HasForeignKey("TeacherId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("SubstitutionRequest");
+
+                    b.Navigation("Teacher");
                 });
 
             modelBuilder.Entity("DAL.Models.School", b =>
