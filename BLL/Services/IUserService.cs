@@ -6,6 +6,6 @@ namespace BLL.Services
     {
         Task<UserDto?> GetByIdAsync(int id);
         Task<List<UserDto>> GetAllAsync();
-        Task<UserDto?> LoginAsync(UserLoginDto dto);
+        Task<LoginResponseDto?> LoginAsync(UserLoginDto dto);
     }
 }

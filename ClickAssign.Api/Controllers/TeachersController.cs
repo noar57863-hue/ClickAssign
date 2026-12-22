@@ -37,10 +37,17 @@ namespace ClickAssign.Api.Controllers
         }
 
         [HttpPost]
-        public async Task<ActionResult<TeacherDto>> Post(TeacherPostDto teacherDto)
+        public async Task<ActionResult<TeacherDto>> Post([FromForm] TeacherPostDto teacherDto)
         {
-            var created = await _service.AddAsync(teacherDto);
-            return CreatedAtAction(nameof(GetById), new { id = created.Id }, created);
+            try
+            {
+                var created = await _service.AddAsync(teacherDto);
+                return CreatedAtAction(nameof(GetById), new { id = created.Id }, created);
+            }
+            catch (ArgumentException ex)
+            {
+                return BadRequest(ex.Message);
+            }
         }
     }
 }

@@ -16,6 +16,7 @@ namespace DAL.Models
         public decimal MinHourlyRate { get; set; }
         public bool IsLookingForWork { get; set; } = true;
         public bool WantsSmartAgent { get; set; }
+        public string? Image { get; set; }   // שם הקובץ בלבד
         public List<TeacherDay> TeacherDays { get; set; } = new();
     }
 }

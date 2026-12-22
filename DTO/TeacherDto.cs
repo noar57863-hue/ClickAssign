@@ -13,6 +13,7 @@
         public decimal MinHourlyRate { get; set; }
         public bool IsLookingForWork { get; set; }
         public bool WantsSmartAgent { get; set; }
+        public string? Image { get; set; }
         public List<TeacherDayDto> TeacherDays { get; set; } = new();
     }
 }

@@ -8,11 +8,13 @@ namespace BLL.Services
     public class TeacherService : ITeacherService
     {
         private readonly ITeacherRepository _repository;
+        private readonly IImageService _imageService;
         private readonly IMapper _mapper;
 
-        public TeacherService(ITeacherRepository repository, IMapper mapper)
+        public TeacherService(ITeacherRepository repository, IImageService imageService, IMapper mapper)
         {
             _repository = repository;
+            _imageService = imageService;
             _mapper = mapper;
         }
 
@@ -32,8 +34,22 @@ namespace BLL.Services
         {
             var teacher = _mapper.Map<Teacher>(teacherDto);
             teacher.PasswordHash = BCrypt.Net.BCrypt.HashPassword(teacherDto.Password);
-            var added = await _repository.AddAsync(teacher);
-            return _mapper.Map<TeacherDto>(added);
+
+            if (teacherDto.ImageFile != null)
+                teacher.Image = await _imageService.SaveAsync(teacherDto.ImageFile);
+
+            try
+            {
+                var added = await _repository.AddAsync(teacher);
+                return _mapper.Map<TeacherDto>(added);
+            }
+            catch
+            {
+                // אם השמירה במסד נכשלה, לא משאירים קובץ יתום
+                if (teacher.Image != null)
+                    _imageService.Delete(teacher.Image);
+                throw;
+            }
         }
 
         public async Task<List<TeacherDto>> GetLookingForWorkAsync()

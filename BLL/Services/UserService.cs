@@ -7,11 +7,13 @@ namespace BLL.Services
     public class UserService : IUserService
     {
         private readonly IUserRepository _repository;
+        private readonly ITokenService _tokenService;
         private readonly IMapper _mapper;
 
-        public UserService(IUserRepository repository, IMapper mapper)
+        public UserService(IUserRepository repository, ITokenService tokenService, IMapper mapper)
         {
             _repository = repository;
+            _tokenService = tokenService;
             _mapper = mapper;
         }
 
@@ -27,7 +29,7 @@ namespace BLL.Services
             return _mapper.Map<List<UserDto>>(users);
         }
 
-        public async Task<UserDto?> LoginAsync(UserLoginDto dto)
+        public async Task<LoginResponseDto?> LoginAsync(UserLoginDto dto)
         {
             var user = await _repository.GetByUsernameAsync(dto.Username);
             if (user == null || !user.IsActive)
@@ -36,7 +38,12 @@ namespace BLL.Services
             if (!BCrypt.Net.BCrypt.Verify(dto.Password, user.PasswordHash))
                 return null;
 
-            return _mapper.Map<UserDto>(user);
+            var userDto = _mapper.Map<UserDto>(user);
+            return new LoginResponseDto
+            {
+                Token = _tokenService.CreateToken(userDto),
+                User = userDto
+            };
         }
     }
 }

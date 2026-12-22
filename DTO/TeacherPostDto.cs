@@ -1,4 +1,5 @@
-﻿namespace DTO
+﻿using Microsoft.AspNetCore.Http;
+namespace DTO
 {
     public class TeacherPostDto
     {
@@ -13,5 +14,6 @@
         public decimal MinHourlyRate { get; set; }
         public bool IsLookingForWork { get; set; } = true;
         public bool WantsSmartAgent { get; set; }
+        public IFormFile? ImageFile { get; set; }
     }
 }
