@@ -23,6 +23,11 @@ builder.Services.AddScoped<ITeacherSchoolTypeRepository, TeacherSchoolTypeReposi
 builder.Services.AddScoped<ITeacherSubjectRepository, TeacherSubjectRepository>();
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<IMatchRepository, MatchRepository>();
+builder.Services.AddScoped<ISchoolTypeRepository, SchoolTypeRepository>();
+builder.Services.AddScoped<ISubjectRepository, SubjectRepository>();
+builder.Services.AddScoped<ISchoolRepository, SchoolRepository>();
+builder.Services.AddScoped<ISubstitutionRequestRepository, SubstitutionRequestRepository>();
+builder.Services.AddScoped<ILessonScheduleRepository, LessonScheduleRepository>();
 
 // Services
 builder.Services.AddScoped<ITeacherService, TeacherService>();
@@ -32,6 +37,11 @@ builder.Services.AddScoped<ITeacherSchoolTypeService, TeacherSchoolTypeService>(
 builder.Services.AddScoped<ITeacherSubjectService, TeacherSubjectService>();
 builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddScoped<IMatchService, MatchService>();
+builder.Services.AddScoped<ISchoolTypeService, SchoolTypeService>();
+builder.Services.AddScoped<ISubjectService, SubjectService>();
+builder.Services.AddScoped<ISchoolService, SchoolService>();
+builder.Services.AddScoped<ISubstitutionRequestService, SubstitutionRequestService>();
+builder.Services.AddScoped<ILessonScheduleService, LessonScheduleService>();
 
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
